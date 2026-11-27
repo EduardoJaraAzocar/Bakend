@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block titulo %}<title>{{ object.username }}</title>{% endblock %}
+
+{% block contenido %}
+  <h1>{{ object.username }}</h1>
+  <dl>
+    <dt>Nombre</dt><dd>{{ object.get_full_name|default:"Sin nombre" }}</dd>
+    <dt>Correo</dt><dd>{{ object.email|default:"Sin correo" }}</dd>
+    <dt>Rol</dt><dd>{{ object.rol }}</dd>
+    <dt>Estado</dt><dd>{{ object.habilitado|yesno:"Habilitado,Deshabilitado" }}</dd>
+  </dl>
+  <a href="{% url 'listado_usuarios' %}">Volver al listado</a>
+{% endblock %}

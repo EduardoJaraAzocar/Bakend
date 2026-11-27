@@ -1,0 +1,179 @@
+/* ==========================================================
+   estilos.css  |  Sistema de tickets
+   Ubicación: static/css/estilos.css
+   Se carga DESPUÉS de bootstrap.css y datatables.css para
+   poder sobrescribir sus estilos.
+   ========================================================== */
+
+/* ---------- Variables de color y medidas ---------- */
+:root {
+  --color-fondo: #f5f6f8;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2933;
+  --color-texto-suave: #5b6673;
+  --color-borde: #d9dee5;
+  --color-primario: #1d4e89;
+  --color-primario-oscuro: #153a68;
+  --color-exito: #1f7a4d;
+  --color-alerta: #b45309;
+  --color-peligro: #b42318;
+  --radio: 6px;
+  --fuente: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+a { color: var(--color-primario); }
+a:hover { color: var(--color-primario-oscuro); }
+
+/* Foco visible para quienes navegan con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #7aa7d9;
+  outline-offset: 2px;
+}
+
+/* ---------- Estructura de la página ---------- */
+.barra-superior {
+  background: var(--color-primario);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.barra-superior a { color: #fff; text-decoration: none; }
+.barra-superior a:hover { text-decoration: underline; }
+
+.contenedor-principal {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.tarjeta-panel {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+}
+
+.pie-pagina {
+  text-align: center;
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+  padding: 1.5rem 1rem;
+}
+
+/* ---------- Formularios (ModelForm con form-control) ---------- */
+form label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+form p { margin-bottom: 1rem; }
+
+.form-control,
+.form-select {
+  border-color: var(--color-borde);
+  border-radius: var(--radio);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 0.2rem rgba(29, 78, 137, 0.2);
+}
+
+.errorlist {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-peligro);
+  font-size: 0.9rem;
+}
+
+/* ---------- Botones ---------- */
+.btn { border-radius: var(--radio); }
+.btn-primary {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+.btn-primary:hover {
+  background-color: var(--color-primario-oscuro);
+  border-color: var(--color-primario-oscuro);
+}
+
+/* ---------- Tablas y DataTables ---------- */
+.tabla-datos {
+  width: 100%;
+  background: var(--color-superficie);
+}
+.tabla-datos thead th {
+  background: #eef1f5;
+  border-bottom: 2px solid var(--color-borde);
+  white-space: nowrap;
+}
+.tabla-datos tbody tr:hover { background: #f8fafc; }
+
+/* Registro deshabilitado (eliminado lógico) */
+tr.fila-deshabilitada td {
+  color: var(--color-texto-suave);
+  background: #f1f1f1;
+  text-decoration: line-through;
+}
+tr.fila-deshabilitada td:last-child { text-decoration: none; }
+
+div.dt-container { margin-top: 0.5rem; }
+
+/* ---------- Etiquetas de estado y prioridad ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #e5e9ef;
+  color: var(--color-texto);
+}
+.etiqueta-exito   { background: #dcf3e7; color: var(--color-exito); }
+.etiqueta-alerta  { background: #fdeccd; color: var(--color-alerta); }
+.etiqueta-peligro { background: #fbe0dd; color: var(--color-peligro); }
+.etiqueta-info    { background: #dbe8f7; color: var(--color-primario); }
+
+/* ---------- Mensajes de Django (messages) ---------- */
+.mensajes { margin-bottom: 1rem; }
+.mensajes .alert { margin-bottom: 0.5rem; }
+
+/* ---------- Página de login / registro ---------- */
+.formulario-centrado {
+  max-width: 420px;
+  margin: 2rem auto;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 576px) {
+  .contenedor-principal { margin: 1rem auto; }
+  .tarjeta-panel { padding: 1rem; }
+}
+
+/* Respeta a quienes desactivan las animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

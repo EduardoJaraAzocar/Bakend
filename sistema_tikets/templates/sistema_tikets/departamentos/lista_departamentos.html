@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titulo %}<title>Departamentos</title>{% endblock %}
+
+{% block contenido %}
+  <h1>Departamentos</h1>
+  <a class="btn btn-primary mb-3" href="{% url 'crear_departamento' %}">Agregar departamento</a>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr><th scope="col">Nombre</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for departamento in object_list %}
+          <tr>
+            <td>{{ departamento.nombre_departamento }}</td>
+            <td>{% if departamento.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'editar_departamento' departamento.pk %}">Editar</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'detalle_departamento' departamento.pk %}">Ver detalle</a>
+              <form class="d-inline" method="post" action="{% url 'cambiar_estado' departamento.pk %}">
+                {% csrf_token %}
+                {% if departamento.habilitado %}
+                  <button class="btn btn-sm btn-outline-danger" type="submit" name="habilitado" value="false">Deshabilitar</button>
+                {% else %}
+                  <button class="btn btn-sm btn-outline-success" type="submit" name="habilitado" value="true">Habilitar</button>
+                {% endif %}
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3">No se encontraron departamentos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

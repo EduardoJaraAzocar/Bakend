@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block titulo %}<title>{{ departamento.nombre_departamento }}</title>{% endblock %}
+
+{% block contenido %}
+  <h1>{{ departamento.nombre_departamento }}</h1>
+  <dl>
+    <dt>Descripción</dt>
+    <dd>{{ departamento.descripcion|default:"Sin descripción" }}</dd>
+    <dt>Estado</dt>
+    <dd>{% if departamento.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</dd>
+  </dl>
+  <a class="btn btn-outline-secondary" href="{% url 'listado_departamentos' %}">Volver al listado</a>
+{% endblock %}

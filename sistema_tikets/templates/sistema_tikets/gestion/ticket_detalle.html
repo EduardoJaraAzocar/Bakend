@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block titulo %}<title>{{ object.titulo }}</title>{% endblock %}
+
+{% block contenido %}
+  <h1>{{ object.titulo }}</h1>
+  <p>{{ object.descripcion|linebreaksbr }}</p>
+  <dl>
+    <dt>Solicitante</dt><dd>{{ object.solicitante.username }}</dd>
+    <dt>Responsable</dt><dd>{{ object.asignado.username|default:"Sin responsable" }}</dd>
+    <dt>Departamento</dt><dd>{{ object.departamento.nombre_departamento }}</dd>
+    <dt>Prioridad</dt><dd>{{ object.prioridad.nivel }}</dd>
+    <dt>Estado</dt><dd>{{ object.estado.nombre_estado }}{% if not object.habilitado %} · Deshabilitado{% endif %}</dd>
+    <dt>Fecha de cierre</dt><dd>{{ object.fecha_cierre|date:"d/m/Y H:i"|default:"Sin fecha" }}</dd>
+  </dl>
+  <a href="{% url 'listado_tickets' %}">Volver al listado</a>
+{% endblock %}

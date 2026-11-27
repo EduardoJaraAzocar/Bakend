@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titulo %}<title>Usuarios</title>{% endblock %}
+
+{% block contenido %}
+  <h1>Usuarios</h1>
+  <p><a class="btn btn-primary" href="{% url 'crear_usuario' %}">Crear usuario</a></p>
+  <table class="tabla-datos">
+    <thead>
+      <tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for usuario in object_list %}
+        <tr>
+          <td><a href="{% url 'detalle_usuario' usuario.pk %}">{{ usuario.username }}</a></td>
+          <td>{{ usuario.rol }}</td>
+          <td>{{ usuario.habilitado|yesno:"Habilitado,Deshabilitado" }}</td>
+          <td>
+            <a href="{% url 'editar_usuario' usuario.pk %}">Editar</a>
+            {% url 'estado_usuario' usuario.pk as ruta_estado %}
+            {% include "sistema_tikets/gestion/boton_estado.html" with habilitado=usuario.habilitado %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">No hay usuarios.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

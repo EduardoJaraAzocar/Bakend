@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block titulo %}<title>Iniciar sesión</title>{% endblock %}
+
+{% block contenido %}
+  <h1>Iniciar sesión</h1>
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary" type="submit">Ingresar</button>
+  </form>
+  <p><a href="{% url 'registro' %}">Crear una cuenta</a></p>
+{% endblock %}

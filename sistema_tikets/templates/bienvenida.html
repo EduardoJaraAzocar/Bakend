@@ -1,14 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>hola</h1>
-    <p>esta es una pagina de inicio</p>
-    <br>
-    <button type="button" id="a1">pulsa</button>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block titulo %}<title>Inicio</title>{% endblock %}
+
+{% block contenido %}
+  <h1>Sistema de Tickets</h1>
+  <p>Esta es la página de inicio.</p>
+  <a class="btn btn-primary" href="{% url 'listado_departamentos' %}">Gestionar departamentos</a>
+  <a class="btn btn-primary" href="{% url 'listado_tickets' %}">Gestionar tickets</a>
+  {% if request.user.habilitado %}
+    {% if request.user.is_superuser or request.user.rol == "administrador" %}
+      <a class="btn btn-primary" href="{% url 'listado_usuarios' %}">Gestionar usuarios</a>
+    {% endif %}
+  {% endif %}
+{% endblock %}

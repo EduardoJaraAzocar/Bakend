@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>que paja wn falle horrible</h1>
-    <p>error 404 detectado D:</p>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block titulo %}<title>Página no encontrada</title>{% endblock %}
+
+{% block contenido %}
+  <h1>Error 404</h1>
+  <p>No encontramos la página que buscas.</p>
+  <a href="/">Volver al inicio</a>
+{% endblock %}

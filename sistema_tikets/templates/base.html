@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% block titulo %}<title>Sistema de Tickets</title>{% endblock %}
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}" />
+    {% block estilos %}{% endblock %}
+
+    <script src="{% static 'js/app.js' %}"></script>
+    {% block script %}{% endblock %}
+  </head>
+
+  <body>
+    <main class="contenedor-principal">
+      <nav aria-label="Cuenta">
+        {% if request.user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Cerrar sesión</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Iniciar sesión</a>
+        {% endif %}
+      </nav>
+      <div class="mensajes">
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags }}">{{ m }}</div>
+        {% endfor %}
+      </div>
+
+      {% block contenido %}{% endblock %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+<form class="d-inline" method="post" action="{{ ruta_estado }}">
+  {% csrf_token %}
+  {% if habilitado %}
+    <button type="submit" name="habilitado" value="false">Deshabilitar</button>
+  {% else %}
+    <button type="submit" name="habilitado" value="true">Habilitar</button>
+  {% endif %}
+</form>

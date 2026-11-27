@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block titulo %}<title>Agregar departamento</title>{% endblock %}
+
+{% block contenido %}
+  <h1>{% block encabezado %}Agregar departamento{% endblock %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'listado_departamentos' %}">Cancelar</a>
+  </form>
+{% endblock %}

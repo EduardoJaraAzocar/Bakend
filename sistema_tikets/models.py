@@ -8,23 +8,27 @@ class Usuario(AbstractUser):
     rol = models.CharField('Rol', max_length=20, null=False, default='cliente')  # cliente, agente, administrador
     created_at = models.DateTimeField('Fecha Creación', default=ahora)
     updated_at = models.DateTimeField('Fecha Actualización', auto_now=True)
+    habilitado = models.BooleanField(default=True)
 
 class Departamento(models.Model):
     nombre_departamento = models.CharField('Nombre del departamento', max_length=100, null=False, unique=True)
     descripcion = models.TextField('Descripción', blank=True, default='')
     created_at = models.DateTimeField('Fecha Creación', default=ahora)
     updated_at = models.DateTimeField('Fecha Actualización', auto_now=True)
+    habilitado = models.BooleanField(default=True)
 
 class Prioridad(models.Model):
     nivel = models.CharField('Nivel', max_length=30, null=False, unique=True)  # Baja, Media, Alta, Crítica
     tiempo_sla_horas = models.IntegerField('Tiempo SLA (horas)', null=True, blank=True)
     created_at = models.DateTimeField('Fecha Creación', default=ahora)
     updated_at = models.DateTimeField('Fecha Actualización', auto_now=True)
+    habilitado = models.BooleanField(default=True)
     
 class Estado(models.Model):
     nombre_estado = models.CharField('Nombre del estado', max_length=50, null=False, unique=True)  # Abierto, En proceso, Pendiente, Resuelto, Cerrado
     created_at = models.DateTimeField('Fecha Creación', default=ahora)
     updated_at = models.DateTimeField('Fecha Actualización', auto_now=True)
+    habilitado = models.BooleanField(default=True)
 
 class Ticket(models.Model):
     titulo = models.CharField('Título', max_length=200, null=False)
@@ -37,6 +41,7 @@ class Ticket(models.Model):
     fecha_cierre = models.DateTimeField('Fecha de cierre', null=True, blank=True)
     created_at = models.DateTimeField('Fecha Creación', default=ahora)
     updated_at = models.DateTimeField('Fecha Actualización', auto_now=True)
+    habilitado = models.BooleanField(default=True)
 
 class TicketComentario(models.Model):
     ticket = models.ForeignKey(Ticket, on_delete=models.CASCADE, related_name='comentarios')
@@ -45,6 +50,7 @@ class TicketComentario(models.Model):
     es_interno = models.BooleanField('Es interno', default=False)  # True = nota privada del equipo
     created_at = models.DateTimeField('Fecha Comentario', default=ahora)
     updated_at = models.DateTimeField('Fecha Actualización', auto_now=True)
+    habilitado = models.BooleanField(default=True)
 
 class TicketAdjunto(models.Model):
     ticket = models.ForeignKey(Ticket, on_delete=models.CASCADE, related_name='adjuntos')
@@ -52,3 +58,4 @@ class TicketAdjunto(models.Model):
     ruta_archivo = models.FileField('Archivo', upload_to='adjuntos/%Y/%m/')
     created_at = models.DateTimeField('Fecha Subida', default=ahora)
     updated_at = models.DateTimeField('Fecha Actualización', auto_now=True)
+    habilitado = models.BooleanField(default=True)
