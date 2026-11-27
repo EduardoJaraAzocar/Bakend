@@ -4,7 +4,7 @@ API REST para la gestión de tickets de soporte: usuarios, departamentos, priori
 
 ## Cuenta para la revisión local
 
-La base de datos local ya tiene un superusuario activo  `admin`. Se puede usar tanto en `login` 
+La base de datos local ya tiene un superusuario activo  `admin`. Se puede usar tanbien `login` 
 `clavegenerica123`
 
 
